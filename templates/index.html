@@ -1,0 +1,22 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<form action="/predict" method="POST">
+    <textarea name="news_text" rows="4" cols="50"></textarea>
+    <br>
+    <button type="submit">Check News</button>
+</form>
+
+{% if prediction is defined %}
+
+    <div class="result-box">
+        {% if prediction == 0 %}
+            <h2 style="color: red;">Prediction: FAKE NEWS</h2>
+            
+        {% else %}
+            <h2 style="color: green;">Prediction: REAL NEWS</h2>
+        {% endif %}
+    </div>
+{% endif %}
